@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samiksha Singh | Product Manager, Plans Innovation Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --netflix-black: #141414;
+            --netflix-card: #181818;
+            --netflix-red: #E50914;
+            --text-main: #FFFFFF;
+            --text-muted: #A3A3A3;
+            --border-glow: #262626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--netflix-black);
+            color: var(--text-main);
+            line-height: 1.4;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 4%;
+            margin: 0 auto;
+        }
+
+        /* Hero Spotlight (Billboard Style) */
+        .billboard {
+            position: relative;
+            padding: 140px 0 60px 0;
+            background: linear-gradient(77deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 85%), url('https://images.unsplash.com/photo-1574375927938-d5a98e8edd86?q=80&w=1500') no-repeat center center;
+            background-size: cover;
+            border-bottom: 4px solid var(--border-glow);
+        }
+
+        .badge {
+            background-color: var(--netflix-red);
+            color: #fff;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 2px;
+            display: inline-block;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: #e5e5e5;
+            max-width: 700px;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .meta-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-item a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .meta-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Action Buttons */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background-color: rgba(255, 255, 255, 0.75);
+        }
+
+        .btn-secondary {
+            background-color: rgba(109, 109, 110, 0.7);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(109, 109, 110, 0.4);
+        }
+
+        /* Netflix Row / Horizontal Scroll Layout */
+        .row-title {
+            font-size: 1.4vw;
+            color: #e5e5e5;
+            font-weight: bold;
+            margin: 40px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media(max-width: 768px) { .row-title { font-size: 1.2rem; } }
+
+        .scroll-container {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 10px 0 25px 0;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        /* Cards inside Rows */
+        .feature-card {
+            min-width: 300px;
+            max-width: 300px;
+            background-color: var(--netflix-card);
+            border-radius: 4px;
+            border: 1px solid var(--border-glow);
+            padding: 20px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.04);
+            border-color: #555;
+            cursor: pointer;
+        }
+
+        .card-header-icon {
+            color: var(--netflix-red);
+            margin-bottom: 15px;
+        }
+
+        .card-num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.1);
+            line-height: 1;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Dedicated Experience Card Layout (Thicker Cards) */
+        .exp-card {
+            min-width: 420px;
+            background-color: var(--netflix-card);
+            border-radius: 6px;
+            border: 1px solid var(--border-glow);
+            padding: 24px;
+            transition: transform 0.3s;
+        }
+
+        .exp-card:hover { transform: scale(1.02); }
+
+        .exp-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--netflix-red);
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .exp-company {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .bullet-list {
+            list-style: none;
+            font-size: 0.88rem;
+            color: #d2d2d2;
+        }
+
+        .bullet-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .bullet-list li::before {
+            content: "•";
+            color: var(--netflix-red);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        @media(max-width: 768px) {
+            .exp-card { min-width: 300px; }
+            h1 { font-size: 2.2rem; }
+            .tagline { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Billboard Hero Spotlight -->
+    <div class="billboard">
+        <div class="container">
+            <div class="badge"><i data-lucide="clapperboard" size="12" style="vertical-align:middle; margin-right:4px;"></i> Top Match for Plans Innovation</div>
+            <h1>SAMIKSHA SINGH</h1>
+            <div class="tagline">Product Manager specializing in monetization architectures, subscription tiering variants, and data-backed user growth pipelines across complex D2C global systems.</div>
+            
+            <div class="meta-links">
+                <div class="meta-item"><i data-lucide="map-pin" size="16"></i> San Francisco Bay Area, CA (Open to Los Gatos Hybrid/Remote PST)</div>
+                <div class="meta-item"><i data-lucide="phone" size="16"></i> +1 385-598-9779</div>
+                <div class="meta-item"><i data-lucide="mail" size="16"></i> <a href="mailto:samiksha.singh3018@gmail.com">samiksha.singh3018@gmail.com</a></div>
+                <div class="meta-item"><i data-lucide="linkedin" size="16"></i> <a href="https://www.linkedin.com/in/samiksha-singh-b8208685/" target="_blank">LinkedIn Profile</a></div>
+            </div>
+
+            <div class="btn-container">
+                <a href="mailto:samiksha.singh3018@gmail.com" class="btn btn-primary"><i data-lucide="play" fill="black" size="18"></i> Interview Me</a>
+                <button class="btn btn-secondary"><i data-lucide="plus" size="18"></i> Add to Target List</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ROW 1: Key Metrics / Strategic Highlights -->
+        <div class="row-title"><i data-lucide="trending-up" size="20"></i> Trending Now: Monetization & Value Delivery Impact</div>
+        <div class="scroll-container">
+            <div class="feature-card">
+                <i data-lucide="dollar-sign" class="card-header-icon" size="28"></i>
+                <div>
+                    <div class="card-title">$16M+ Pricing Impact</div>
+                    <div class="card-text">Spearheaded critical target rate configuration adjustments and tier optimizations yielding multi-million recurring bumps.</div>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i data-lucide="sparkles" class="card-header-icon" size="28"></i>
+                <div>
+                    <div class="card-title">$24M+ Innovation Track</div>
+                    <div class="card-text">Launched net-new specialized insurance/protection products directly embedded inside transactional flows.</div>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i data-lucide="milestone" class="card-header-icon" size="28"></i>
+                <div>
+                    <div class="card-title">10+ Years Cross-Functional Lead</div>
+                    <div class="card-text">Deep history leading engineering, high-fidelity UX teams, and analytical partners through full lifecycle iterations.</div>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i data-lucide="zap" class="card-header-icon" size="28"></i>
+                <div>
+                    <div class="card-title">AI Workflow Optimization</div>
+                    <div class="card-text">Integrated LLM toolsets (ChatGPT, GitHub Copilot) directly into core product requirements frameworks to accelerate product cycles.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: Tailored Experience Tracks -->
+        <div class="row-title"><i data-lucide="tv" size="20"></i> Epic Seasons: Core Professional Experience Journey</div>
+        <div class="scroll-container">
+            
+            <!-- Job 1 -->
+            <div class="exp-card">
+                <div class="exp-meta">May 2020 - Present | Product Lead</div>
+                <div class="exp-company">Accenture Solutions — Enterprise POS & Monetization</div>
+                <ul class="bullet-list">
+                    <li><strong>Plan Architecture & Strategy:</strong> Designed multi-quarter roadmap matrices for end-to-end user tierings, rate validations, and Quote-to-Cash flows across major multi-channel networks.</li>
+                    <li><strong>Revenue Cross-Collaboration:</strong> Partnered alongside finance, pricing, and operational execution squads to align core monetization paths with broad company growth initiatives.</li>
+                    <li><strong>Data & Metrics Discovery:</strong> Analyzed post-launch journey drop-offs using clickstream data metrics to map high-value behavioral friction patterns.</li>
+                </ul>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="exp-card">
+                <div class="exp-meta">Dec 2018 - Apr 2020 | Lead Analyst</div>
+                <div class="exp-company">Accenture Solutions — Financial Transformation</div>
+                <ul class="bullet-list">
+                    <li><strong>Ambiguity Management:</strong> Managed complex, high-stakes regulatory adjustments (IBOR and Interest framework shifts) requiring structured technical layouts amidst fluid business definitions.</li>
+                    <li><strong>Executive-Level Synthesis:</strong> Authored deep governance matrices, logs, and alignment packages presented to senior banking leadership panels.</li>
+                </ul>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="exp-card">
+                <div class="exp-meta">Sep 2015 - Dec 2018 | Iteration Manager</div>
+                <div class="exp-company">Infosys Limited — CRM & Lifecycle Platforms</div>
+                <ul class="bullet-list">
+                    <li><strong>D2C Flow Redesign:</strong> Led continuous optimization sprints mapping subscriber modification pathways (Revise, Modify, Cancel actions) directly preserving churn health.</li>
+                    <li><strong>Agile Execution:</strong> Governed capacity velocity modeling, backlog health, and cross-team dependencies across multiple product tracks.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ROW 3: Core Competencies tailored to Netflix Ideal Skills -->
+        <div class="row-title"><i data-lucide="layers" size="20"></i> Genres: Core Competencies Tailored to Plans Innovation</div>
+        <div class="scroll-container">
+            <div class="feature-card">
+                <div class="card-num">01</div>
+                <div class="card-title">Pricing & Monetization</div>
+                <div class="card-text">Quote-to-Cash architecture, feature tier bundling validation, pricing adjustment rules, and structural cross-channel configuration.</div>
+            </div>
+            <div class="feature-card">
+                <div class="card-num">02</div>
+                <div class="card-title">Behavioral Economics & UX</div>
+                <div class="card-text">Figma pipeline synchronization, user personas, consumer journey mapping, and conversion funnel click-stream analysis.</div>
+            </div>
+            <div class="feature-card">
+                <div class="card-num">03</div>
+                <div class="card-title">Cross-Functional Alignment</div>
+                <div class="card-text">Syncing Engineering, Design, QA, and high-level Leadership stakeholders to run unified delivery targets in fast execution spaces.</div>
+            </div>
+            <div class="feature-card">
+                <div class="card-num">04</div>
+                <div class="card-title">Data-Driven Ideation</div>
+                <div class="card-text">A/B Testing orchestration, metric framework structuring, KPI evaluation, and post-launch optimization tracking.</div>
+            </div>
+        </div>
+
+        <!-- ROW 4: Accolades & Education -->
+        <div class="row-title"><i data-lucide="award" size="20"></i> Awards, Accolades & Credentials</div>
+        <div class="scroll-container">
+            <div class="feature-card" style="min-width: 260px;">
+                <div class="card-title">Ace Award 2025</div>
+                <div class="card-text">Accenture Premium Distinction Recognition.</div>
+            </div>
+            <div class="feature-card" style="min-width: 260px;">
+                <div class="card-title">Pinnacle Award</div>
+                <div class="card-text">Accenture Enterprise High Impact Performance Honor.</div>
+            </div>
+            <div class="feature-card" style="min-width: 260px;">
+                <div class="card-title">CSPO Designation</div>
+                <div class="card-text">Certified Scrum Product Owner.</div>
+            </div>
+            <div class="feature-card" style="min-width: 260px;">
+                <div class="card-title">MBA Degree</div>
+                <div class="card-text">Concentration in Marketing and Finance.</div>
+            </div>
+            <div class="feature-card" style="min-width: 260px;">
+                <div class="card-title">B.Tech Engineering</div>
+                <div class="card-text">Electronics and Instrumentation Engineering.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Initialize streaming-themed lucide vector icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
